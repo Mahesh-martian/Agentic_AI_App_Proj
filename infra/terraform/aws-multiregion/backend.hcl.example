@@ -1,0 +1,5 @@
+bucket         = "realtime-genai-terraform-state"
+key            = "prod/aws-multiregion/terraform.tfstate"
+region         = "us-east-1"
+dynamodb_table = "realtime-genai-terraform-locks"
+encrypt        = true

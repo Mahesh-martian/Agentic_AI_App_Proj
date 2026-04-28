@@ -1,0 +1,5 @@
+project            = "realtime-genai"
+primary_region     = "us-east-1"
+secondary_region   = "us-west-2"
+db_master_username = "app"
+db_master_password = "replace-with-strong-password"

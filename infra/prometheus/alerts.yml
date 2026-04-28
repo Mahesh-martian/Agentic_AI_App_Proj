@@ -1,0 +1,18 @@
+groups:
+  - name: genai-slo
+    rules:
+      - alert: HighErrorRate
+        expr: rate(http_request_duration_seconds_count{status=~"5.."}[5m]) / rate(http_request_duration_seconds_count[5m]) > 0.01
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: API error budget burn rate is high
+
+      - alert: HighLlmLatencyP95
+        expr: histogram_quantile(0.95, sum(rate(llm_latency_seconds_bucket[5m])) by (le)) > 5
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: LLM p95 latency exceeds 5 seconds

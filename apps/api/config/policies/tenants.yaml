@@ -1,0 +1,48 @@
+version: 1
+tenants:
+  default:
+    roleScopes:
+      admin:
+        - agent:run
+        - tool:knowledge_lookup
+        - tool:send_email
+        - tool:database_write
+      operator:
+        - agent:run
+        - tool:knowledge_lookup
+        - tool:send_email
+      user:
+        - agent:run
+        - tool:knowledge_lookup
+    tools:
+      knowledge_lookup:
+        allowedRoles: [admin, operator, user]
+        requiredScopes: [tool:knowledge_lookup]
+        requiresApproval: false
+      send_email:
+        allowedRoles: [admin, operator]
+        requiredScopes: [tool:send_email]
+        requiresApproval: true
+      database_write:
+        allowedRoles: [admin]
+        requiredScopes: [tool:database_write]
+        requiresApproval: true
+
+  acme.com:
+    roleScopes:
+      admin:
+        - agent:run
+        - tool:knowledge_lookup
+        - tool:send_email
+        - tool:database_write
+      operator:
+        - agent:run
+        - tool:knowledge_lookup
+      user:
+        - agent:run
+        - tool:knowledge_lookup
+    tools:
+      send_email:
+        allowedRoles: [admin]
+        requiredScopes: [tool:send_email]
+        requiresApproval: true
